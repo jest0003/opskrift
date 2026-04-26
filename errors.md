@@ -14,3 +14,7 @@
 
 ### Måltidstype
 - Ingen valgt → "Vælg mindst én måltidstype"
+
+## UI
+
+- Lav checkbokse om til tags... 
