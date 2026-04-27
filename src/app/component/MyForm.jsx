@@ -1,9 +1,14 @@
 "use client";
 import { useState } from "react";
 import Form from "next/form";
-import Action from "../actionRes";
+import action from "../actionRes";
+import { useActionState } from "react";
 
 const MyForm = () => {
+const [state, resAction, isPending] = useActionState (action, { message: "",
+
+});
+
   const [ingredients, setIngredients] = useState(
     [],
   );
@@ -39,8 +44,19 @@ const MyForm = () => {
   };
   return (
     <article className="m-auto max-w-md bg-orange-100 p-6 rounded-2xl">
+    {state && state.message && (
+          <div
+            className={`mb-4 p-3 rounded-lg text-sm font-medium ${
+              state.success
+                ? "bg-green-100 text-green-800 border border-green-300"
+                : "bg-red-100 text-red-800 border border-red-300"
+            }`}
+          >
+            {state.message}
+          </div>
+        )}
       <Form
-        action={Action}
+        action={resAction}
         className="flex flex-col gap-4"
       >
         <div>
@@ -48,8 +64,13 @@ const MyForm = () => {
             Navn på retten:
           </label>
           <input
+          name="resname"
             type="text"
-            className="w-full bg-white border p-2 rounded"
+            className={`w-full border bg-white p-2 rounded ${
+    state?.errors?.resname
+      ? "border-red-500"
+      : "border-gray-300"
+  }`}
           />
         </div>
 
@@ -94,12 +115,12 @@ const MyForm = () => {
               <option value="stk">stk</option>
             </select>
 
-            <input
-              type="submit"
+            <button
+              type="button"
               onClick={addIngredient}
               className="bg-sky-300 pr-4 pl-4 rounded-full text-3xl font-medium"
-              value="+"
-            />
+              
+            > + </button>
           </div>
 
           <ul className="mt-2">
@@ -117,15 +138,20 @@ const MyForm = () => {
             Prep time (minutter):
           </label>
           <input
+          name="preptime"
             type="number"
-            className="w-full bg-white border p-2 rounded"
+            className={`w-full bg-white border p-2 rounded ${
+  state?.errors?.preptime && "border-red-500"
+}`}
           />
         </div>
         <div>
-          <label className="block mb-1">
+          <label
+          className="block mb-1">
             Cook time (minutter):
           </label>
           <input
+          name="cooktime"
             type="number"
             className="w-full bg-white border p-2 rounded"
           />
@@ -135,6 +161,7 @@ const MyForm = () => {
             Portioner:
           </label>
           <input
+          name="portions"
             type="number"
             className="w-full bg-white border p-2 rounded"
           />
@@ -143,7 +170,7 @@ const MyForm = () => {
           <label className="block mb-1">
             Sværhedsgrad:
           </label>
-          <select className="w-full bg-white border p-2 rounded">
+          <select name="difficulty" className="w-full bg-white border p-2 rounded">
             <option>Let</option>
             <option>Mellem</option>
             <option>Svær</option>
@@ -155,6 +182,7 @@ const MyForm = () => {
             Cuisine:
           </label>
           <input
+          name="cuisine"
             type="text"
             className="w-full bg-white border p-2 rounded"
             placeholder="Fx italiensk, mexicansk"
@@ -178,14 +206,12 @@ const MyForm = () => {
                 className="flex items-center gap-2"
               >
                 <input
-                  type="checkbox"
-                  checked={mealTypes.includes(
-                    type,
-                  )}
-                  onChange={() =>
-                    handleMealChange(type)
-                  }
-                />
+  type="checkbox"
+  name="mealTypes"
+  value={type}
+  checked={mealTypes.includes(type)}
+  onChange={() => handleMealChange(type)}
+/>
                 {type}
               </label>
             ))}
@@ -196,13 +222,22 @@ const MyForm = () => {
             Instruktioner:
           </label>
           <textarea
+          name="instructions"
             className="w-full bg-white border p-2 rounded"
             rows={4}
           />
         </div>
 
-        <button className="bg-sky-800 text-white p-2 rounded mt-2">
-          Opret opskrift
+
+        <input
+  type="hidden"
+  name="ingredients"
+  value={JSON.stringify(ingredients)}
+/>
+        <button
+        type="submit"
+        className="bg-sky-800 text-white p-2 rounded mt-2">
+          {isPending ? "Submitting..." : "Submit"}
         </button>
       </Form>
     </article>
