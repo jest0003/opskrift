@@ -20,12 +20,27 @@ const Action = async (prevState, formData) => {
 if (!resname) errors.resname = true;
 if (!instructions) errors.instructions = true;
 if (!preptime) errors.preptime = true;
+if (!cooktime) errors.cooktime = true;
+if (!portions) errors.portions = true;
+if (!difficulty) errors.difficulty = true;
+if (!cuisine) errors.cuisine = true;
 
 if (Object.keys(errors).length > 0) {
   return {
     success: false,
     message: "Udfyld de markerede felter",
     errors,
+    values: {
+    resname,
+    preptime,
+    cooktime,
+    portions,
+    difficulty,
+    cuisine,
+    instructions,
+    mealTypes,
+    ingredients,
+  },
   };
 }
   
@@ -34,7 +49,7 @@ if (Object.keys(errors).length > 0) {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        title: resname, preptime, cooktime, portions, difficulty, cuisine, instructions, mealTypes,
+        title: resname, preptime, cooktime, portions, difficulty, cuisine, instructions, mealTypes, ingredients,
 
       }),
     });

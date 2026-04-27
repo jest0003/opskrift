@@ -65,6 +65,7 @@ const [state, resAction, isPending] = useActionState (action, { message: "",
           </label>
           <input
           name="resname"
+          defaultValue={state?.values?.resname || ""}
             type="text"
             className={`w-full border bg-white p-2 rounded ${
     state?.errors?.resname
@@ -140,6 +141,7 @@ const [state, resAction, isPending] = useActionState (action, { message: "",
           <input
           name="preptime"
             type="number"
+            defaultValue={state?.values?.preptime || ""}
             className={`w-full bg-white border p-2 rounded ${
   state?.errors?.preptime && "border-red-500"
 }`}
@@ -152,8 +154,11 @@ const [state, resAction, isPending] = useActionState (action, { message: "",
           </label>
           <input
           name="cooktime"
+          defaultValue={state?.values?.cooktime || ""}
             type="number"
-            className="w-full bg-white border p-2 rounded"
+            className={`w-full bg-white border p-2 rounded ${
+  state?.errors?.cooktime && "border-red-500"
+}`}
           />
         </div>
         <div>
@@ -162,15 +167,22 @@ const [state, resAction, isPending] = useActionState (action, { message: "",
           </label>
           <input
           name="portions"
+          defaultValue={state?.values?.portions || ""}
             type="number"
-            className="w-full bg-white border p-2 rounded"
+            className={`w-full bg-white border p-2 rounded ${
+  state?.errors?.portions && "border-red-500"
+}`}
           />
         </div>
         <div>
           <label className="block mb-1">
             Sværhedsgrad:
           </label>
-          <select name="difficulty" className="w-full bg-white border p-2 rounded">
+          <select name="difficulty"
+          className={`w-full bg-white border p-2 rounded ${
+  state?.errors?.difficulty && "border-red-500"
+}`}
+          >
             <option>Let</option>
             <option>Mellem</option>
             <option>Svær</option>
@@ -184,8 +196,11 @@ const [state, resAction, isPending] = useActionState (action, { message: "",
           <input
           name="cuisine"
             type="text"
-            className="w-full bg-white border p-2 rounded"
+            defaultValue={state?.values?.cuisine || ""}
             placeholder="Fx italiensk, mexicansk"
+            className={`w-full bg-white border p-2 rounded ${
+  state?.errors?.cuisine && "border-red-500"
+}`}
           />
         </div>
         <div>
@@ -223,7 +238,10 @@ const [state, resAction, isPending] = useActionState (action, { message: "",
           </label>
           <textarea
           name="instructions"
-            className="w-full bg-white border p-2 rounded"
+          defaultValue={state?.values?.instructions || ""}
+            className={`w-full bg-white border p-2 rounded ${
+  state?.errors?.instructions && "border-red-500"
+}`}
             rows={4}
           />
         </div>
